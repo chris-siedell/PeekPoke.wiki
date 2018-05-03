@@ -1,7 +1,7 @@
 This page contains the **Python** documentation for the PeekPoke project.
 
 Links:
-- Spin Documentation:
+- Spin Documentation: https://github.com/chris-siedell/PeekPoke/wiki/PeekPoke-Spin-Documentation/
 - Source (has spin file): https://github.com/chris-siedell/PeekPoke
 - pip command: `pip install peekpoke`
 - On PyPI: https://pypi.org/project/peekpoke/
@@ -31,7 +31,7 @@ p.get_ints(addr, 4, 3, signed=True)  # returns [0, -1, 2000000000]
 
 # The following may be necessary when reloading the Propeller...
 from crow.host import Host
-Host.close(ser_port)		         # closes the serial port
+Host.close(ser_port)                 # closes the serial port
 Host.open(ser_port)                  # re-opens the serial port
 ```
 
@@ -44,7 +44,7 @@ Creating
 - [`PeekPoke(serial_port_name)`](#creating)
 
 Properties
-- [`serial_port_name`](#serial_port_name)
+- [`serial_port_name`](#serial-port-name)
 - [`address`](#address)
 - [`port`](#port)
 - [`baudrate`](#baudrate)
@@ -84,13 +84,13 @@ Miscellaneous Methods
 ---
 ## Class Properties
 
-### <a id="version">[^](#toc) - `VERSION`
+### [^](#toc) - <a id="version">`VERSION`</a>
 The version string for the PeekPoke Python package. Compare it to the version on PyPI (<https://pypi.org/project/peekpoke/>) to see if the package is up-to-date.
 
 ---
 ## Creating
 
-### [^](#toc) - [`PeekPoke(serial_port_name, address=1, port=112)`](#creating)
+#### [^](#toc) - <a id="creating">`PeekPoke(serial_port_name, address=1, port=112)`</a>
 The new PeekPoke object requires the name of the serial port to use.
 
 Communication with a PeekPoke instance also requires address and port numbers (these are used by the low-level serial protocol). Address 1 and port 112 are the defaults used by PeekPoke. These properties may be changed after object creation.
@@ -98,7 +98,7 @@ Communication with a PeekPoke instance also requires address and port numbers (t
 ---
 ## Properties
 
-### [^](#toc) - [`serial_port_name`](#serial-port-name)
+#### [^](#toc) - <a id="serial-port-name">`serial_port_name`</a>
 This property selects the serial port used by the PeekPoke object.
 
 Sometimes it may be necessary to momentarily close the serial port. This may be required if reloading code to the Propeller, for example. Closing and re-opening the serial port can be done with this code:
@@ -110,25 +110,25 @@ Host.open(serial_port_name)
 ```
 
 ---
-### [^](#toc) - [`address`](#address)
+#### [^](#toc) - <a id="address">`address`</a>
 The serial protocol address used by the PeekPoke instance. Defaults to 1.
 
 The Crow protocol, which is used for low-level serial communications,  allows for addresses 1 to 31.
 
 ---
-### [^](#toc) - [`port`](#port)
+#### [^](#toc) - <a id="port">`port`</a>
 The serial protocol port number used by the PeekPoke service. Defaults to 112.
 
 The Crow protocol, which is used for low-level serial communications, allows for ports 0 to 255. Port 0 is used by the CrowAdmin service.
 
 ---
-### [^](#toc) - [`baudrate`](#baudrate)
+#### [^](#toc) - <a id="baudrate">`baudrate`</a>
 The baudrate used by the computer. Defaults to 115200 bps.
 
 ---
 ## Hub Memory: Binary Data Methods
 
-### [^](#toc) - [`get_bytes(hub_address, count, *, atomic=False)`](#get-bytes)
+#### [^](#toc) - <a id="get-bytes">`get_bytes(hub_address, count, *, atomic=False)`</a>
 Reads `count` bytes of hub memory starting at `hub_address` and returns the data as a bytearray.
 
 The `atomic` option, if `True`, will result in the method raising a `ValueError` exception if more than one low-level serial transaction is required. Individual serial transactions may be considered atomic since the command packet is completely received into a buffer and checked for errors before performing the command. The size limits of atomic hub reads and writes may vary between different PeekPoke implementations. The limits for a given instance can be obtained using the [`get_info`](#get-info) method.
@@ -136,7 +136,7 @@ The `atomic` option, if `True`, will result in the method raising a `ValueError`
 This method will raise `peekpoke.AccessError` if any part of the request is outside the allowed reading range.
 
 ---
-### [^](#toc) - [`set_bytes(hub_address, data, *, atomic=False)`](#set-bytes)
+#### [^](#toc) - <a id="set-bytes">`set_bytes(hub_address, data, *, atomic=False)`</a>
 Writes `data` to hub memory starting at `hub_address`. `data` should be a bytes-like object.
 
 See [get_bytes](#get-bytes) for an explanation of the `atomic` argument.
@@ -144,7 +144,7 @@ See [get_bytes](#get-bytes) for an explanation of the `atomic` argument.
 This method will raise `peekpoke.AccessError` if any part of the request is outside the allowed writing range.
 
 ---
-### [^](#toc) - [`fill_bytes(hub_address, num_bytes, pattern, *, atomic=False)`](#fill-bytes)
+#### [^](#toc) - <a id="fill-bytes">`fill_bytes(hub_address, num_bytes, pattern, *, atomic=False)`</a>
 Fills a block of hub memory with continuous repeats of the given pattern. `pattern` should be a bytes-like object.
 
 See [get_bytes](#get-bytes) for an explanation of the `atomic` argument.
@@ -154,7 +154,7 @@ This method will raise `peekpoke.AccessError` if any part of the request is outs
 ---
 ## Hub Memory: String Methods
 
-#### [^](#toc) - [`get_str(hub_address, max_bytes, *, encoding='latin_1', errors='replace', nul_terminated=True, atomic=False)`](#get-str)
+#### [^](#toc) - <a id="get-str">`get_str(hub_address, max_bytes, *, encoding='latin_1', errors='replace', nul_terminated=True, atomic=False)`</a>
 Reads bytes from hub memory and returns them as a string.
 
 `max_bytes` is the maximum amount of memory to scan for the string. If `nul_terminated` is `True` reading stops after the first NUL byte (0x00), otherwise it continues until `max_bytes` have been read.
@@ -166,7 +166,7 @@ See [get_bytes](#get-bytes) for an explanation of the `atomic` argument.
 This method will raise `peekpoke.AccessError` if any part of the request is outside the allowed reading range.
 
 ---
-#### [^](#toc) - [`set_str(hub_address, max_bytes, string, *, encoding='latin_1', errors='replace', nul_terminated=True, truncate=False, atomic=False)`](#set-str)
+#### [^](#toc) - <a id="set-str">`set_str(hub_address, max_bytes, string, *, encoding='latin_1', errors='replace', nul_terminated=True, truncate=False, atomic=False)`</a>
 Converts a string into bytes and writes them to hub memory.
 
 `max_bytes` is the maximum amount of memory that may be used by the string, including the optional terminating NUL. Only the number of bytes actually required by the encoded string will be written.
@@ -184,7 +184,7 @@ This method will raise `peekpoke.AccessError` if any part of the request is outs
 ---
 ## Hub Memory: Integer Methods
 
-### [^](#toc) - [`get_int(hub_address, length, *, alignment='length', byteorder='little', signed=False)`](#)
+#### [^](#toc) - <a id="get-int">`get_int(hub_address, length, *, alignment='length', byteorder='little', signed=False)`</a>)
 
 Reads `length` bytes from hub memory and returns them as a integer.
 
@@ -197,7 +197,7 @@ The `byteorder` and `signed` arguments specify how the bytes are converted into 
 This method will raise `peekpoke.AccessError` if any part of the request is outside the allowed reading range.
 
 ---
-### [^](#toc) - [`set_int(hub_address, length, integer, *, alignment='length', byteorder='little', signed=False)`](#)
+#### [^](#toc) - <a id="set-int">`set_int(hub_address, length, integer, *, alignment='length', byteorder='little', signed=False)`</a>)
 Writes the given integer to `length` bytes of hub memory.
 
 See [get_int](#get-int) for an explanation of the `length` and `alignment` arguments.
@@ -207,7 +207,7 @@ The `byteorder` and `signed` arguments specify how the integer is converted into
 This method will raise `peekpoke.AccessError` if any part of the request is outside the allowed writing range.
 
 ---
-### [^](#toc) - [`get_ints(hub_address, length, count, *, alignment='length', byteorder='little', signed=False, atomic=False)`](#)
+#### [^](#toc) - <a id="get-ints">`get_ints(hub_address, length, count, *, alignment='length', byteorder='little', signed=False, atomic=False)`</a>)
 Reads an array of hub memory and returns a list of integers. The array should start at `hub_address` and have `count`*`length` bytes.
 
 See [get_int](#get-int) for an explanation of the `length` and `alignment` arguments.
@@ -219,7 +219,7 @@ See [get_bytes](#get-bytes) for an explanation of the `atomic` argument.
 This method will raise `peekpoke.AccessError` if any part of the request is outside the allowed reading range.
 
 ---
-### [^](#toc) - [`set_ints(hub_address, length, integers, *, alignment='length', byteorder='little', signed=False, atomic=False)`](#)
+#### [^](#toc) - <a id="set-ints">`set_ints(hub_address, length, integers, *, alignment='length', byteorder='little', signed=False, atomic=False)`</a>)
 Writes a list of integers to hub memory as an array. The array will start at `hub_address` and take `count`*`length` bytes.
 
 See [get_int](#get-int) for an explanation of the `length` and `alignment` arguments.
@@ -255,7 +255,7 @@ The "last known good value" is defined as the baudrate used for the last success
 ---
 ## Token Methods
 
-### [^](#toc) - [`get_token(*, byteorder='little', signed=False)`](#get-token)
+#### [^](#toc) - <a id="get-token">`get_token(*, byteorder='little', signed=False)`</a>
 Returns the token as an integer.
 
 The token is a cog register (four byte value) that may be read and written remotely. It always defaults to 0 on launch. It may be used for session management, or for detecting when the Propeller has rebooted.
@@ -263,35 +263,35 @@ The token is a cog register (four byte value) that may be read and written remot
 The optional `byteorder` and `signed` arguments control how the token is converted to an integer.
 
 ---
-### [^](#toc) - [`set_token(token, *, byteorder='little', signed=False)`](#set-token)
+#### [^](#toc) - <a id="set-token">`set_token(token, *, byteorder='little', signed=False)`</a>
 Sets the token given an integer.
 
 The optional `byteorder` and `signed` arguments control how the token is converted into bytes.
 
 ---
-### [^](#toc) - [`get_token_bytes()`](#get-token-bytes)
+#### [^](#toc) - <a id="get-token-bytes">`get_token_bytes()`</a>
 Returns the token value as a bytes-like object of length four.
 
 ---
-### [^](#toc) - [`set_token_bytes(token, *, use_padding=True)`](#set-token-bytes)
+#### [^](#toc) - <a id="set-token-bytes">`set_token_bytes(token, *, use_padding=True)`</a>
 Sets the token given a bytes-like object. `token` must be exactly four bytes or less, unless `use_padding` is `False`, in which case it must be four bytes.
 
 ---
 ## Miscellaneous Methods
 
-### [^](#toc) - [`get_par(*, use_cached=True)`](#get-par) 
+#### [^](#toc) - <a id="get-par">`get_par(*, use_cached=True)`</a>
 Returns the value of the PAR register, which was set by the code that launched the PeekPoke instance. This value may be used for any purpose, but keep in mind that it is a 16-bit unsigned integer where the bottom two bits are always cleared to zero. (PAR is designed for passing long-aligned hub addresses.)
 
 By default the PeekPoke object will use a cached value. Set `use_cached` to `False` to force the value to be reloaded.
 
 ---
-### [^](#toc) - [`get_identifier(*, use_cached=True)`](#get-identifier)
+#### [^](#toc) - <a id="get-identifier">`get_identifier(*, use_cached=True)`</a>
 Returns a constant, 32-bit unsigned integer set by the setup code on the Propeller (the default is 0). It may be used for any purpose, such as identifying the project or build.
 
 By default the PeekPoke object will use a cached value. Set `use_cached` to `False` to force the value to be reloaded.
 
 ---
-### [^](#toc) - [`get_info(*, use_cached=True)`](#get-info)
+#### [^](#toc) - <a id="get-info">`get_info(*, use_cached=True)`</a>
 Returns a PeekPokeInfo object containing information about the remote PeekPoke instance. A PeekPokeInfo object has the following properties:
 
 - `par` - the value of the PAR register, which was set by the user when the instance was launched.
@@ -310,8 +310,9 @@ Returns a PeekPokeInfo object containing information about the remote PeekPoke i
 By default the PeekPoke object will use cached information. Set `use_cached` to `False` to force the information to be reloaded.
 
 ---
-### [^](#toc) - [`estimate_clkfreq()`](#estimate-clkfreq)
+#### [^](#toc) - <a id="estimate-clkfreq">`estimate_clkfreq()`</a>
 Returns an estimate of the Propeller's system clock frequency, in Hz. The estimate is based on the current baudrate and the Propeller's serial timings.
 
 ---
+
 
