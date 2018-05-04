@@ -3,7 +3,7 @@ This page contains the **Python** documentation for the PeekPoke project.
 Links:
 - Spin Documentation: https://github.com/chris-siedell/PeekPoke/wiki/PeekPoke-Spin-Documentation/
 - Source (has spin file): https://github.com/chris-siedell/PeekPoke
-- pip command: `pip install peekpoke`
+- pip command: `pip install peekpoke` or `pip3 install peekpoke`
 - On PyPI: https://pypi.org/project/peekpoke/
 - Project Homepage: http://siedell.com/projects/PeekPoke/
 
