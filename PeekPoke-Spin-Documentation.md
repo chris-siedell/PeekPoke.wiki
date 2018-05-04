@@ -37,11 +37,11 @@ Some setup methods must be called in a particular order. Specifically,
 
 The default settings are located in the "Default Settings" and "PeekPoke Default Settings" sections in the CON block of `PeekPoke.spin`. The default settings are:
 - baudrate: 115200 bps @ 80 MHz,
-- rxPin: 31,
-- txPin: 30,
-- interbyteTimeout: 1 ms,
-- recoveryTime: 16 bit periods,
-- breakThreshold: 150 ms,
+- rx pin: 31,
+- tx pin: 30,
+- interbyte timeout: 1 ms,
+- recovery time: 16 bit periods,
+- break threshold: 150 ms,
 - address: 1,
 - port: 112,
 - remote writes: enabled,
@@ -113,7 +113,7 @@ The default is 1 ms.
 
 ---
 #### [^](#toc) - <a id="set-recovery-time">`setRecoveryTimeInMS(milliseconds)`, `setRecoveryTimeInBitPeriods(count)`</a>
-After a framing error and some parsing errors the PeekPoke instance will entery _recovery mode_. In recovery mode the instance waits for the rx line to be idle for a certain period of time before it will attempt to listen for another command.
+After a framing error and some parsing errors the PeekPoke instance will enter _recovery mode_. In recovery mode the instance waits for the receive pin to be idle for a certain period of time before it will attempt to listen for another command.
 
 The recovery time should be greater than a byte period.
 
@@ -125,7 +125,7 @@ The default recovery time is 16 bit periods.
 
 ---
 #### [^](#toc) - <a id="set-break-threshold">`setBreakThresholdInMS(milliseconds)`</a>
-The break threshold is the _minimum_ amount of time that the rx line must be low before the PeekPoke instance will detect a break condition. In practice, the computer should send a break longer than the instance's threshold. Adding 50% -- or even doubling the threshold time -- should ensure reliable detection.
+The break threshold is the _minimum_ amount of time that the receive pin must be low before the PeekPoke instance will detect a break condition. In practice, the computer should send a break longer than the instance's threshold. Adding 50% -- or even doubling the threshold time -- should ensure reliable detection.
 
 This method must be called after `setRecoveryTimeInBitPeriods` or `setRecoveryTimeInMS` if either of those methods is called, even if the break threshold has not changed.
 
