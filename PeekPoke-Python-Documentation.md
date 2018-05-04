@@ -274,7 +274,7 @@ Returns the token value as a bytes-like object of length four.
 
 ---
 #### [^](#toc) - <a id="set-token-bytes">`set_token_bytes(token, *, use_padding=True)`</a>
-Sets the token given a bytes-like object. `token` must be exactly four bytes or less, unless `use_padding` is `False`, in which case it must be four bytes.
+Sets the token given a bytes-like object. `token` must be four bytes or less, unless `use_padding` is `False`, in which case it must be exactly four bytes.
 
 ---
 ## Miscellaneous Methods
